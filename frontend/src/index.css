@@ -1,1 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
+
+:root {
+	font-family: "Manrope", sans-serif;
+}
+
+body {
+	font-family: "Manrope", sans-serif;
+	background-color: #0a0a0a;
+}
+
+@keyframes radiantPulse {
+	0%,
+	100% {
+		transform: translateX(-50%) scale(1);
+		opacity: 0.35;
+	}
+	50% {
+		transform: translateX(-50%) scale(1.2);
+		opacity: 0.62;
+	}
+}
+
+.radiant-expand {
+	animation: radiantPulse 8s ease-in-out infinite;
+}
+
+.radiant-expand-delayed {
+	animation: radiantPulse 11s ease-in-out infinite;
+	animation-delay: 0.8s;
+}
+
+.radiant-expand-slow {
+	animation: radiantPulse 14s ease-in-out infinite;
+	animation-delay: 1.6s;
+}

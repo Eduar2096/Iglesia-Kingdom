@@ -18,21 +18,29 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-gray-100 font-sans">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#0A0A0A] text-gray-100 font-sans">
+      {/* Fondo radiante expansivo */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute left-1/2 top-[28%] h-[24rem] w-[24rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_rgba(201,169,77,0.24)_0%,_rgba(201,169,77,0.09)_35%,_rgba(10,10,10,0)_72%)] blur-2xl radiant-expand" />
+        <div className="absolute left-1/2 top-[28%] h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_rgba(201,169,77,0.12)_0%,_rgba(201,169,77,0.05)_40%,_rgba(10,10,10,0)_75%)] blur-3xl radiant-expand-delayed" />
+        <div className="absolute left-1/2 top-[28%] h-[44rem] w-[44rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,_rgba(255,255,255,0.04)_0%,_rgba(10,10,10,0)_70%)] blur-3xl radiant-expand-slow" />
+      </div>
+
+      <div className="relative z-10">
       {/* Navbar Premium */}
-      <nav className="sticky top-0 z-50 bg-black/80 backdrop-blur-xl border-b border-zinc-800">
+      <nav className="sticky top-0 z-50 bg-black/65 backdrop-blur-2xl border-b border-white/10">
         <div className="flex items-center justify-between px-6 py-4 max-w-full">
 
           {/* Logo */}
-          <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => handleNavigate('/')}>
+          <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-all duration-300" onClick={() => handleNavigate('/')}>
             <img src="/logo.png" alt="Iglesia Kingdom Logo" className="w-10 h-10 object-contain" />
-            <span className="text-lg font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-[#C9A94D] to-amber-400">
+            <span className="text-lg font-bold tracking-[0.18em] text-transparent bg-clip-text bg-gradient-to-r from-[#C9A94D] to-amber-400">
               KINGDOM
             </span>
           </div>
 
           {/* Links escritorio */}
-          <div className="hidden md:flex items-center gap-10 text-sm uppercase tracking-widest text-gray-400">
+          <div className="hidden md:flex items-center gap-10 text-sm uppercase tracking-[0.16em] text-gray-400">
             <button onClick={() => handleNavigate('/')} className="text-[#C9A94D] font-semibold pb-2 border-b-2 border-[#C9A94D] transition-all">Inicio</button>
             <button onClick={() => handleNavigate('/ensenanzas')} className="hover:text-[#C9A94D] transition-colors duration-200">Enseñanzas</button>
             <button onClick={() => handleNavigate('/oracion')} className="hover:text-[#C9A94D] transition-colors duration-200">Oración</button>
@@ -62,7 +70,7 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
             ) : (
               <div className="flex items-center gap-4 pl-10 border-l border-zinc-800">
                 <button onClick={() => handleNavigate('/login')} className="hover:text-[#C9A94D] transition-colors duration-200">Inicio Sesión</button>
-                <button onClick={() => handleNavigate('/registro')} className="px-4 py-2 bg-[#C9A94D] text-black font-semibold rounded-lg text-xs hover:bg-[#D4B35F] transition-all duration-200 shadow-lg">Registro</button>
+                <button onClick={() => handleNavigate('/registro')} className="px-4 py-2 bg-[#C9A94D] text-black font-semibold rounded-lg text-xs hover:bg-[#D4B35F] hover:scale-105 transition-all duration-300 shadow-[0_0_18px_rgba(201,169,77,0.28)]">Registro</button>
               </div>
             )}
           </div>
@@ -87,7 +95,7 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
 
         {/* Menú móvil desplegable */}
         {menuOpen && (
-          <div className="md:hidden border-t border-zinc-800 bg-black/95 px-6 py-4 flex flex-col gap-3 text-sm uppercase tracking-widest text-gray-400">
+          <div className="md:hidden border-t border-white/10 bg-black/95 px-6 py-4 flex flex-col gap-3 text-sm uppercase tracking-[0.16em] text-gray-400">
             <button onClick={() => handleNavigate('/')} className="text-[#C9A94D] font-semibold text-left hover:opacity-80">
               Inicio
             </button>
@@ -142,9 +150,8 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
       </nav>
 
       {/* Hero Section Mejorado */}
-      <header className="relative flex flex-col items-center justify-center text-center px-4 py-32 md:py-48 bg-[#0A0A0A]">
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-full max-w-3xl h-80 bg-[#C9A94D]/8 blur-[120px] rounded-full pointer-events-none"></div>
-        <h1 className="relative z-10 text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+      <header className="relative flex flex-col items-center justify-center text-center px-4 py-32 md:py-48 bg-transparent">
+        <h1 className="relative z-10 text-5xl md:text-7xl font-extrabold tracking-[0.04em] mb-6 leading-tight">
           <span className="block text-white">Bienvenidos a</span>
           <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#C9A94D] to-yellow-500 mt-3 text-6xl md:text-8xl">
             Iglesia Kingdom
@@ -153,15 +160,15 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
         <p className="relative z-10 max-w-2xl text-lg md:text-xl text-gray-400 mb-12 leading-relaxed">
           Un lugar para conectar con Dios, crecer en comunidad e impactar el mundo.
         </p>
-        <button className="relative z-10 px-8 py-3.5 bg-[#C9A94D] text-black font-bold uppercase tracking-widest text-sm rounded-lg hover:bg-[#D4B35F] transition-all duration-200 shadow-lg hover:shadow-[0_0_20px_rgba(201,169,77,0.3)]">
+        <button className="relative z-10 px-8 py-3.5 bg-[#C9A94D] text-black font-bold uppercase tracking-[0.18em] text-sm rounded-lg hover:bg-[#D4B35F] hover:scale-105 transition-all duration-300 shadow-[0_0_24px_rgba(201,169,77,0.33)]">
           Planifica tu visita
         </button>
       </header>
 
       {/* Welcome Section */}
-      <section className="px-6 py-24 bg-black">
+      <section className="px-6 py-24 bg-transparent">
         <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-8 border-b-2 border-[#C9A94D] pb-4 inline-block">
+          <h2 className="text-3xl md:text-5xl font-bold tracking-[0.06em] text-white mb-8 border-b-2 border-[#C9A94D] pb-4 inline-block">
             Nuestra Casa es tu Casa
           </h2>
           <p className="text-gray-300 text-base md:text-lg leading-loose mb-12">
@@ -171,15 +178,15 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
             con el Espíritu Santo.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full mt-8">
-            <div className="p-8 border border-zinc-800 bg-[#0F0F0F] hover:border-[#C9A94D]/50 hover:shadow-lg hover:shadow-[#C9A94D]/10 transition-all duration-300 rounded-lg">
+            <div className="p-8 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-[#C9A94D]/55 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(201,169,77,0.16)] transition-all duration-300">
               <h3 className="text-[#C9A94D] font-bold text-xl mb-4">Adoración</h3>
               <p className="text-sm text-gray-400">Momentos profundos de alabanza y conexión espiritual cada domingo.</p>
             </div>
-            <div className="p-8 border border-zinc-800 bg-[#0F0F0F] hover:border-[#C9A94D]/50 hover:shadow-lg hover:shadow-[#C9A94D]/10 transition-all duration-300 rounded-lg">
+            <div className="p-8 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-[#C9A94D]/55 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(201,169,77,0.16)] transition-all duration-300">
               <h3 className="text-[#C9A94D] font-bold text-xl mb-4">Comunidad</h3>
               <p className="text-sm text-gray-400">Grupos de conexión diseñados para que crezcas junto a otros hermanos.</p>
             </div>
-            <div className="p-8 border border-zinc-800 bg-[#0F0F0F] hover:border-[#C9A94D]/50 hover:shadow-lg hover:shadow-[#C9A94D]/10 transition-all duration-300 rounded-lg">
+            <div className="p-8 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 hover:border-[#C9A94D]/55 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(201,169,77,0.16)] transition-all duration-300">
               <h3 className="text-[#C9A94D] font-bold text-xl mb-4">Servicio</h3>
               <p className="text-sm text-gray-400">Unidades activas enfocadas en bendecir las vidas de otros.</p>
             </div>
@@ -188,8 +195,8 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
       </section>
 
       {/* Enseñanzas Section */}
-      <section className="px-6 py-32 bg-zinc-950 border-t border-zinc-900 text-center flex flex-col items-center">
-        <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+      <section className="px-6 py-32 bg-zinc-950/60 border-t border-white/10 text-center flex flex-col items-center backdrop-blur-sm">
+        <h2 className="text-3xl md:text-5xl font-bold tracking-[0.06em] text-white mb-6">
           Nuestras Predicaciones
         </h2>
         <p className="text-gray-400 text-lg max-w-2xl mb-10">
@@ -197,18 +204,19 @@ export default function Home({ isAuthenticated, userEmail, userRole, onLogout }:
         </p>
         <button
           onClick={() => navigate('/ensenanzas')}
-          className="px-10 py-4 bg-transparent border-2 border-amber-500 text-amber-500 font-bold uppercase tracking-widest text-sm hover:bg-amber-500 hover:text-black transition-all duration-300 rounded-sm"
+          className="px-10 py-4 bg-transparent border-2 border-amber-500 text-amber-500 font-bold uppercase tracking-[0.16em] text-sm hover:bg-amber-500 hover:text-black hover:scale-105 transition-all duration-300 rounded-sm"
         >
           Entrar a Enseñanzas
         </button>
       </section>
 
       {/* Footer */}
-      <footer className="text-center py-8 border-t border-zinc-900 bg-zinc-950">
+      <footer className="text-center py-8 border-t border-white/10 bg-zinc-950/70">
         <p className="text-zinc-600 text-sm">
           &copy; {new Date().getFullYear()} Iglesia Kingdom. Todos los derechos reservados.
         </p>
       </footer>
+      </div>
     </div>
   );
 }
